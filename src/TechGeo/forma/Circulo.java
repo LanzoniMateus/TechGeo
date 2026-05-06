@@ -1,15 +1,13 @@
-package TechGeo.Cilindro;
+package TechGeo.forma;
 
 import TechGeo.Ponto.Ponto;
 
-public class Cilindro {
+public class Circulo extends Forma {
     private double raio;
-    private double altura;
     private Ponto ponto;
 
-    public Cilindro(double raio, double altura, Ponto ponto) {
+    public Circulo(double raio, Ponto ponto) {
         this.raio = raio;
-        this.altura = altura;
         this.ponto = ponto;
     }
 
@@ -19,14 +17,6 @@ public class Cilindro {
 
     public void setRaio(double raio) {
         this.raio = raio;
-    }
-
-    public double getAltura() {
-        return altura;
-    }
-
-    public void setAltura(double altura) {
-        this.altura = altura;
     }
 
     public Ponto getPonto() {
@@ -39,21 +29,14 @@ public class Cilindro {
 
     public double calcularArea() {
         double area = 0;
-        area = 2 * Math.PI * raio * (raio + altura);
+        area = Math.PI * Math.pow(raio, 2);
         return area;
-    }
-
-    public double calcularVolume() {
-        double volume = 0;
-        volume = Math.PI * Math.pow(raio, 2) * altura;
-        return volume;
     }
 
     @Override
     public String toString() {
         String aux = "";
         aux += "Raio: " + raio + "\n";
-        aux += "Altura: " + altura + "\n";
         aux += ponto.toString();
         return aux;
     }
